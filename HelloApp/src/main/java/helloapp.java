@@ -1,11 +1,17 @@
 public class helloapp {
     public static void main(String[] args) {
-        // Ternary operator: condition ? valueIfTrue : valueIfFalse
-        // Checks if an argument exists; if not, defaults to "World"
-        String name = (args.length > 0) ? args[0] : "World";
+        String finalNames;
 
-        // Display the personalized greeting using String Concatenation
-        System.out.println("Hello, " + name + "!");
+        if (args.length > 0) {
+            // Using String.join to combine all array elements with a comma and space
+            finalNames = String.join(", ", args);
+        } else {
+            // Fallback if no arguments are provided
+            finalNames = "World";
+        }
+
+        // Output the concatenated greeting
+        System.out.println("Hello, " + finalNames + "!");
     }
 
 }
